@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Prajwal Chaudhary | Full Stack Developer",
+  title: "Prajwal Chaudhary | CS Student & Learner",
   description:
-    "Premium developer portfolio for Prajwal Chaudhary, a BSc CSIT student from Nepal building responsive full stack web applications.",
+    "A personal notebook of projects, experiments, and learning by Prajwal Chaudhary, a BSc CSIT student.",
   keywords: [
     "Prajwal Chaudhary",
-    "Full Stack Developer",
-    "React Developer",
+    "CSIT Student",
+    "Front-End Learner",
     "CSIT Student",
     "Nepal Developer Portfolio"
   ],
   authors: [{ name: "Prajwal Chaudhary" }],
   openGraph: {
-    title: "Prajwal Chaudhary | Full Stack Developer",
+    title: "Prajwal Chaudhary | CS Student & Learner",
     description:
-      "Modern portfolio showcasing projects, skills, education, and developer journey.",
+      "Projects, experiments, and a growing learning journey.",
     type: "website",
     locale: "en_US"
   },
