@@ -14,16 +14,16 @@ export function SectionHeading({
 }) {
   return (
     <motion.div
-      className="mb-10 max-w-3xl"
+      className="mb-8 max-w-3xl md:mb-12"
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
       viewport={viewport}
       transition={{ duration: 0.65, ease: "easeOut" }}
     >
-      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-blue-400">{eyebrow}</p>
-      <h2 className="text-balance text-4xl font-bold leading-tight md:text-6xl">{title}</h2>
-      {description ? <p className="mt-5 text-lg leading-8 text-zinc-400">{description}</p> : null}
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-blue-400 md:text-sm">{eyebrow}</p>
+      <h2 className="text-balance text-3xl font-bold leading-tight md:text-5xl lg:text-6xl">{title}</h2>
+      {description ? <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-400 md:mt-5 md:text-lg md:leading-8">{description}</p> : null}
     </motion.div>
   );
 }

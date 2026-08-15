@@ -46,7 +46,7 @@ export function MagneticButton({
     y.set(0);
   };
 
-  const baseClass = `magnetic inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-[var(--background)] ${styles[variant]} ${className}`;
+  const baseClass = `magnetic inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-[var(--background)] md:min-h-12 ${styles[variant]} ${className}`;
 
   if (href) {
     return (

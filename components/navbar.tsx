@@ -15,20 +15,20 @@ export function Navbar() {
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/0 px-4 py-4 backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/0 px-3 py-3 backdrop-blur-xl md:px-4 md:py-4"
       style={{ background }}
     >
       <nav className="section-shell flex items-center justify-between">
-        <Link href="#home" className="font-space text-lg font-bold">
+        <Link href="#home" className="font-space text-base font-bold md:text-lg">
           Prajwal<span className="text-blue-400">.</span>
         </Link>
 
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 lg:flex">
+        <div className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-white/5 p-1 xl:flex">
           {navItems.map((item) => (
             <Link
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="rounded-full px-4 py-2 text-sm text-zinc-400 transition hover:bg-white/8 hover:text-white"
+              className="rounded-full px-3.5 py-2 text-sm text-zinc-400 transition hover:bg-white/8 hover:text-white"
             >
               {item}
             </Link>
@@ -39,7 +39,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="grid size-11 place-items-center rounded-full border border-white/10 bg-white/5 text-[var(--foreground)] transition hover:border-blue-400/60"
+            className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-[var(--foreground)] transition hover:border-blue-400/60 md:size-11"
             aria-label="Toggle color theme"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -47,7 +47,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="grid size-11 place-items-center rounded-full border border-white/10 bg-white/5 lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 xl:hidden md:size-11"
             aria-label="Toggle navigation menu"
             aria-expanded={open}
           >
@@ -62,7 +62,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="section-shell mt-3 grid gap-1 rounded-2xl border border-white/10 bg-[var(--card)] p-2 lg:hidden"
+            className="section-shell mt-3 grid gap-1 rounded-2xl border border-white/10 bg-[var(--card)] p-2 shadow-2xl xl:hidden"
           >
             {navItems.map((item) => (
               <Link

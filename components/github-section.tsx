@@ -15,7 +15,7 @@ const weeks = Array.from({ length: 44 }, (_, week) =>
 
 export function GitHubSection() {
   return (
-    <section className="bg-(--secondary) py-24">
+    <section className="bg-[var(--secondary)] py-16 md:py-24">
       <div className="section-shell">
         <SectionHeading
           eyebrow="GitHub"
@@ -24,18 +24,18 @@ export function GitHubSection() {
         />
 
         <motion.div
-          className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]"
+          className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
         >
-          <motion.div variants={fadeUp} className="rounded-3xl border border-white/10 bg-(--card) p-6">
+          <motion.div variants={fadeUp} className="rounded-2xl border border-white/10 bg-[var(--card)] p-4 md:rounded-3xl md:p-6">
             <div className="mb-5 flex items-center justify-between gap-4">
               <h3 className="text-xl font-bold">Contribution Activity</h3>
               <Github className="text-blue-400" size={22} />
             </div>
-            <div className="overflow-hidden">
+            <div className="overflow-x-auto pb-2">
               <div className="grid min-w-155 grid-flow-col grid-rows-7 gap-1.5">
                 {weeks.flat().map((value, index) => (
                   <motion.span
@@ -57,13 +57,13 @@ export function GitHubSection() {
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          <motion.div variants={fadeUp} className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {[
               { label: "Repositories", value: "15+", icon: GitFork },
               { label: "Top Language", value: "JS", icon: Code2 },
               { label: "Focus", value: "React", icon: Star }
             ].map((stat) => (
-              <div key={stat.label} className="rounded-3xl border border-white/10 bg-(--card) p-5">
+              <div key={stat.label} className="rounded-2xl border border-white/10 bg-[var(--card)] p-5 md:rounded-3xl">
                 <stat.icon size={20} className="mb-4 text-blue-400" />
                 <div className="text-3xl font-bold">{stat.value}</div>
                 <p className="mt-1 text-sm text-zinc-400">{stat.label}</p>
@@ -73,7 +73,7 @@ export function GitHubSection() {
         </motion.div>
 
         <motion.div
-          className="mt-6 grid gap-4 md:grid-cols-3"
+          className="mt-5 grid gap-4 md:mt-6 md:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -84,7 +84,7 @@ export function GitHubSection() {
               key={repo.name}
               href="https://github.com/"
               variants={fadeUp}
-              className="rounded-3xl border border-white/10 bg-(--card) p-6 transition hover:border-blue-400/50"
+              className="rounded-2xl border border-white/10 bg-[var(--card)] p-5 transition hover:border-blue-400/50 md:rounded-3xl md:p-6"
               whileHover={{ y: -7 }}
             >
               <div className="mb-5 flex items-center justify-between">

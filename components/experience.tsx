@@ -7,7 +7,7 @@ import { SectionHeading } from "./section-heading";
 
 export function Experience() {
   return (
-    <section id="experience" className="bg-(--secondary) py-24">
+    <section id="experience" className="bg-[var(--secondary)] py-16 md:py-24">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Experience"
@@ -16,7 +16,7 @@ export function Experience() {
         />
 
         <motion.div
-          className="relative ml-3 space-y-6 border-l border-white/10 pl-8"
+          className="relative ml-2 space-y-4 border-l border-white/10 pl-6 md:ml-3 md:space-y-6 md:pl-8"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -26,13 +26,13 @@ export function Experience() {
             <motion.article
               key={item.title}
               variants={fadeUp}
-              className="relative rounded-3xl border border-white/10 bg-(--card) p-6"
+              className="relative rounded-2xl border border-white/10 bg-[var(--card)] p-5 md:rounded-3xl md:p-6"
               whileHover={{ x: 8, borderColor: "rgba(59,130,246,0.45)" }}
             >
-              <span className="absolute -left-12.25 top-8 grid size-10 place-items-center rounded-full border border-blue-400/40 bg-(--background) text-blue-400">
+              <span className="absolute -left-[42px] top-7 grid size-9 place-items-center rounded-full border border-blue-400/40 bg-[var(--background)] text-blue-400 md:-left-[49px] md:top-8 md:size-10">
                 <item.icon size={18} />
               </span>
-              <h3 className="text-2xl font-bold">{item.title}</h3>
+              <h3 className="text-xl font-bold md:text-2xl">{item.title}</h3>
               <p className="mt-3 leading-7 text-zinc-400">{item.description}</p>
             </motion.article>
           ))}

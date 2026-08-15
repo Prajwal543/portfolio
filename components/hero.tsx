@@ -43,36 +43,31 @@ function TypingText() {
 function DeveloperAvatar() {
   return (
     <motion.div
-      className="relative mx-auto aspect-square w-full max-w-[510px]"
+      className="relative mx-auto aspect-[4/3] w-full max-w-[420px] lg:aspect-square lg:max-w-[500px]"
       initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       transition={{ duration: 0.9, ease: "easeOut" }}
     >
-      <motion.div
-        className="absolute inset-10 rounded-full border border-blue-400/20 bg-blue-500/10 blur-2xl"
-        animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.72, 0.4] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="glass absolute inset-0 overflow-hidden rounded-[2rem]">
+      <div className="glass absolute inset-0 overflow-hidden rounded-[1.5rem] md:rounded-[2rem]">
         <div className="absolute inset-0 grid-bg opacity-80" />
         <motion.div
-          className="absolute left-8 top-8 h-20 w-20 rounded-3xl border border-white/10 bg-white/8"
+          className="absolute left-5 top-5 h-14 w-14 rounded-2xl border border-white/10 bg-white/8 md:left-8 md:top-8 md:h-20 md:w-20 md:rounded-3xl"
           animate={{ y: [0, -16, 0], rotate: [0, 7, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute bottom-10 right-8 h-24 w-24 rounded-full border border-blue-400/25 bg-blue-500/15"
+          className="absolute bottom-7 right-6 h-16 w-16 rounded-full border border-blue-400/25 bg-blue-500/15 md:bottom-10 md:right-8 md:h-24 md:w-24"
           animate={{ y: [0, 18, 0], x: [0, -10, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        <div className="absolute inset-x-10 bottom-10 top-16 rounded-[1.6rem] border border-white/12 bg-[#0f0f14]/88 p-5 shadow-2xl">
-          <div className="mb-5 flex gap-2">
-            <span className="size-3 rounded-full bg-red-400" />
-            <span className="size-3 rounded-full bg-yellow-300" />
-            <span className="size-3 rounded-full bg-emerald-400" />
+        <div className="absolute inset-x-4 bottom-4 top-10 rounded-[1.2rem] border border-white/12 bg-[#0f0f14]/90 p-4 shadow-2xl md:inset-x-10 md:bottom-10 md:top-16 md:rounded-[1.6rem] md:p-5">
+          <div className="mb-4 flex gap-2 md:mb-5">
+            <span className="size-2.5 rounded-full bg-red-400 md:size-3" />
+            <span className="size-2.5 rounded-full bg-yellow-300 md:size-3" />
+            <span className="size-2.5 rounded-full bg-emerald-400 md:size-3" />
           </div>
-          <div className="space-y-4 font-mono text-sm text-zinc-400">
+          <div className="space-y-2.5 font-mono text-xs text-zinc-400 md:space-y-4 md:text-sm">
             <p><span className="text-blue-400">const</span> developer = {"{"}</p>
             <p className="pl-5">name: <span className="text-white">&quot;Prajwal&quot;</span>,</p>
             <p className="pl-5">stack: <span className="text-white">&quot;Full Stack&quot;</span>,</p>
@@ -91,51 +86,49 @@ export function Hero() {
   const y = useTransform(scrollY, [0, 700], [0, 90]);
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden pb-20 pt-32 md:pt-40">
+    <section id="home" className="relative overflow-hidden pb-16 pt-24 md:min-h-screen md:pb-20 md:pt-32 lg:pt-36">
       <motion.div
-        className="absolute left-[-12%] top-20 h-72 w-72 rounded-full bg-blue-500/12 blur-3xl"
+        className="absolute left-[-18%] top-20 h-64 w-64 bg-blue-500/10 blur-3xl md:h-72 md:w-72"
         style={{ y }}
         aria-hidden="true"
       />
       <motion.div
-        className="absolute right-[-10%] top-1/3 h-80 w-80 rounded-full bg-white/8 blur-3xl"
+        className="absolute right-[-18%] top-1/3 h-72 w-72 bg-white/7 blur-3xl md:right-[-10%] md:h-80 md:w-80"
         animate={{ x: [0, -30, 0], y: [0, 25, 0] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
 
-      <div className="section-shell grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
-        <DeveloperAvatar />
-
+      <div className="section-shell grid items-center gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
-          className="relative z-10"
+          className="relative z-10 order-1 lg:order-2"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">
+          <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-zinc-300 md:px-4 md:text-sm">
             <Rocket size={16} className="text-blue-400" />
             Available for meaningful web projects
           </div>
-          <h1 className="text-balance text-5xl font-bold leading-[1.02] md:text-7xl lg:text-8xl">
+          <h1 className="text-balance text-4xl font-bold leading-[1.04] sm:text-5xl md:text-6xl lg:text-7xl">
             Hi, I&apos;m Prajwal Chaudhary
           </h1>
-          <p className="mt-6 text-xl font-semibold text-zinc-300 md:text-2xl">
+          <p className="mt-5 text-base font-semibold text-zinc-300 sm:text-lg md:text-2xl">
             Full Stack Developer • CSIT Student • UI Enthusiast
           </p>
           <p className="mt-3 text-lg font-medium md:text-xl">
             <TypingText />
           </p>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-400">
+          <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-400 md:text-lg md:leading-8">
             I create modern, fast, and scalable web applications that combine beautiful design with efficient functionality.
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <MagneticButton href="#projects">View Projects</MagneticButton>
-            <MagneticButton href="/resume.pdf" variant="secondary">
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+            <MagneticButton href="#projects" className="w-full sm:w-auto">View Projects</MagneticButton>
+            <MagneticButton href="/resume.pdf" variant="secondary" className="w-full sm:w-auto">
               <Download size={18} /> Download Resume
             </MagneticButton>
-            <MagneticButton href="#contact" variant="ghost">Contact Me</MagneticButton>
+            <MagneticButton href="#contact" variant="ghost" className="w-full sm:w-auto">Contact Me</MagneticButton>
           </div>
 
           <div className="mt-8 flex items-center gap-3">
@@ -157,6 +150,10 @@ export function Hero() {
             ))}
           </div>
         </motion.div>
+
+        <div className="order-2 lg:order-1">
+          <DeveloperAvatar />
+        </div>
       </div>
 
       <motion.a
